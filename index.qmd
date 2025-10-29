@@ -1,0 +1,283 @@
+---
+title: "From Syntax to Insight: Teaching the Fifth Why with AI"
+format: html
+execute:
+  echo: false
+---
+
+# From Syntax to Insight: Teaching the Fifth Why with AI
+
+What happens when students can code like masters before they've even learned the syntax? Using Cursor AI, GitHub, and Quarto, I've redesigned analytics assignments to shift the focus from how to code to why it matters. Drawing on the "Five Whys" method, students are pushed to reach the fifth why—the deeper reasoning behind every model—to challenge assumptions, clarify purpose, and make data-driven decisions that are insightful, responsible, and, above all, not stupid.
+
+## An Example
+
+To set the stage, here's an example of an assignment that was useful pre-AI:
+
+::: {#tip-motivating-example .callout-tip title="A Motivating Example"}
+**Sample R if-else Question:**
+
+Grab the customer satisfaction data from our course website and categorize customers based on their satisfaction score (0-100). Write an R if-else statement that:
+
+- Assigns "High" satisfaction to scores ≥ 80 
+- Assigns "Other" satisfaction to scores < 80
+
+Report the percentage of customers in each category.
+:::
+
+The question had students wrestle with loading external data, reading the data into a dataframe, and then using the `ifelse` function to categorize the data.  Lastly, a little data manipulation was required to get the percentage of customers; it all seems like progress towards worthwile customer insight.  
+
+As it did feel it encouraged perseverance through some struggle, I, the professor, used to love this type of question; students embrace the productive struggle, read the documentation, apply what they read towards the objective insight, and get the reward of a correct answer for their hard work. 
+
+## The Learning Journey: Pre-AI vs Post-AI
+
+In a post-AI world, the [motivating example](@tip-motivating-example) is ridiculously easy.  Students can prompt AI to write the code for them, and then they can copy/paste the code and their answers.  Easy peezy.  The only issue is the learning part disappeared.  This was a big problem for me because I do truly believe in my ethos expressed here:
+
+> Learning thrives in the "fire" of challenge; we as learners must get comfortable being uncomfortable, because growth only happens at the edge of our understanding, at the edge of our comfort zone.
+
+The loss of trial-by-"fire" is shown in @fig-pre-ai-post-ai.  In this diagram, we see the four levels of competence: Ignorance, Awareness, Learning, and Mastery^[The four stages of competence model, originally developed in the 1960s and popularized by Noel Burch at Gordon Training International, describes the psychological states involved in progressing from incompetence to competence in a skill. The four stages are: (1) Unconscious incompetence—not knowing what you don't know, (2) Conscious incompetence—aware of the deficit and value of learning, (3) Conscious competence—able to perform with concentration, and (4) Unconscious competence—skill becomes second nature. See: https://en.wikipedia.org/wiki/Four_stages_of_competence].  We see the pre-AI student's effort to is spent in the learning stage.  We see the post-AI student's productive struggle disappears, "learning"  is minimal.  I don't need to cheerlead for adopting perseverance, because the struggle is gone.  And now without having the professorial ability to make students struggle, I've lost my identity as a teacher, I am no longer making them think.
+
+```{python}
+#| label: fig-pre-ai-post-ai
+#| fig-cap: "Pre-AI vs Post-AI Student Effort"
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Data
+transitions = ['Ignorance', 'Awareness', 'Learning', 'Mastery']
+pre_ai_effort = [1, 2, 9, 0.1]
+post_ai_effort = [1, 2, 1, 0.1]
+
+# Set dark theme
+plt.style.use('dark_background')
+
+# Set a modern, tech-forward font
+plt.rcParams['font.family'] = 'sans-serif'
+plt.rcParams['font.sans-serif'] = ['Segoe UI', 'Arial', 'DejaVu Sans', 'Liberation Sans', 'sans-serif']
+plt.rcParams['font.weight'] = 'bold'
+
+# Create figure with two subplots side by side
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8, 4.5))
+fig.patch.set_facecolor('black')
+
+# Set up bar positions
+x = np.arange(len(transitions))
+width = 0.6
+
+# Create bars for Pre-AI subplot
+bars1 = ax1.bar(x, pre_ai_effort, width, 
+                color='aliceblue', edgecolor='grey', linewidth=1.5)
+
+# Add a "before" ghost bar to show what it used to be
+ax2.bar(2, 9, width, alpha=0.3, color='red', edgecolor='red', 
+        linewidth=2, linestyle='--', label='Pre-AI Level')
+
+# Create bars for Post-AI subplot
+bars2 = ax2.bar(x, post_ai_effort, width, 
+                color='cadetblue', edgecolor='grey', linewidth=1.5)
+
+# Add special highlighting for the dramatic reduction in the third bar
+bars2[2].set_edgecolor('gold')   # Gold edge for emphasis
+bars2[2].set_linewidth(3)        # Thicker edge
+
+# Customize Pre-AI subplot
+ax1.set_facecolor('black')
+ax1.set_ylabel('Transition Effort', fontsize=14, fontweight='bold', color='gold', style='italic')
+ax1.set_title('Pre-AI Student Effort', fontsize=16, fontweight='bold', pad=20, color='aliceblue', style='italic')
+ax1.set_xticks(x)
+ax1.set_xticklabels(transitions, fontsize=12, color='gold', weight='bold')
+ax1.set_ylim(0, max(max(pre_ai_effort), max(post_ai_effort)))
+ax1.tick_params(colors='gold')
+
+# Customize Post-AI subplot
+ax2.set_facecolor('black')
+ax2.set_ylabel('Transition Effort', fontsize=14, fontweight='bold', color='gold', style='italic')
+ax2.set_title('Post-AI Student Effort', fontsize=16, fontweight='bold', pad=20, color='cadetblue', style='italic')
+ax2.set_xticks(x)
+ax2.set_xticklabels(transitions, fontsize=12, color='gold', weight='bold')
+ax2.set_ylim(0, max(max(pre_ai_effort), max(post_ai_effort)))
+ax2.tick_params(colors='gold')
+
+# Styling for both subplots
+for ax in [ax1, ax2]:
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+    ax.spines['left'].set_linewidth(1.5)
+    ax.spines['left'].set_color('gold')
+    ax.spines['bottom'].set_linewidth(1.5)
+    ax.spines['bottom'].set_color('gold')
+    ax.grid(True, alpha=0.3, axis='y', color='gold')
+    ax.set_axisbelow(True)
+
+# Add dramatic visual annotations for the AI transformation
+# Create a dramatic arrow showing the reduction
+ax2.annotate('', xy=(2, 1.2), xytext=(2, 8.8),
+            arrowprops=dict(arrowstyle='<->', color='red', lw=4, alpha=0.8))
+
+# Add percentage reduction callout
+ax2.annotate('Big Post-AI\nEffort Reduction!', xy=(2, 4.5), xytext=(1.2, 6.5),
+            fontsize=14, fontweight='bold', color='red', ha='center',
+            bbox=dict(boxstyle='round,pad=0.3', facecolor='grey', alpha=0.8),
+            arrowprops=dict(arrowstyle='->', color='red', lw=2))
+
+
+# Add a subtle glow effect around the reduced bar
+from matplotlib.patches import Rectangle
+glow = Rectangle((1.7, 0), 0.6, 1.2, linewidth=0, facecolor='lime', alpha=0.2)
+ax2.add_patch(glow)
+
+# Adjust layout and show
+plt.tight_layout()
+plt.show()
+```
+
+## What to Do? The Five Whys
+
+Eli Goldratt's *Five Whys*, the engine behind *The Goal*^[*The Goal* (1984) is Goldratt's influential business novel that introduced the Theory of Constraints and Five Whys technique through a compelling story about a manufacturing plant manager.], reveals root causes by refusing to stop at symptoms.
+
+So let’s ask: **Why does it matter that students no longer struggle to learn code?**
+
+**Why?** The old struggle was never about syntax—it was about **sense-making, critical thinking, and problem solving**.  
+When AI removes friction, students lose the uber-rewarding moment where confusion turns into comprehension.
+
+**Why?** Without that moment, they stop questioning whether the output makes sense.  
+AI gives them code that *runs*, so they assume the reasoning *runs* too.
+
+**Why?** When reasoning is replaced by replication, analysis becomes **performance art**.  
+Charts impress, but conclusions wobble.
+
+**Why?** Poor reasoning leads to poor decisions—flawed insights, unverified claims, and **confident errors**.  
+The risk isn’t that students can’t code; it’s that they can’t **doubt correctly**.
+
+**Why?** Because we, as teachers, haven’t yet **rebuilt the struggle**.  
+If AI removes the old friction, we must create a new one: asking students to **verify, validate, and defend** their conclusions with the same discipline they once applied to debugging syntax.
+
+The fifth why is **ours**.  
+Teaching the fifth why means designing challenges where students must **reason through the model, not just run it**—where AI becomes a **partner in thought**, not a **replacement** for it.  
+That's the next frontier of learning: struggle not in writing code, but in **extracting value from good data-driven decisions**.
+
+## Cultivating the Right Mindset: Curiosity, Ambition, and Verification
+
+In an AI-enhanced world, **awareness** becomes a game-changer for students to exhibit polymath behavior, because they can mimic learning and mastery with little additional effort.  So the greater the breadth of knowledge, the more like to be competent in combining that knowledge to solve problems.  So, to encourage students to have more awareness, the trait they need to cultivate is **curiosity**.  Next, **awareness** on its own is shallow, that awareness needs to be shepherded through to mimic the outputs of a **master**.  And in order to have the boldness to do this, they need **ambition** to push beyond surface-level solutions.  Lastly, students must bring a **verification mindset**—a constructive willingness to verify the truth rather than accept AI outputs at face value. This ensures the Charlie Munger ethos of :
+
+> It's remarkable how much long-term advantage people like us have gotten by trying to be consistently not stupid, instead of trying to be very intelligent. - Charlie Munger, The Tao of Charlie Munger (2017)
+
+These traits enable students to develop the critical judgment needed to assess where the jagged edge of AI intelligence lies, knowing when to trust the tool and when to challenge its reasoning. We'll examine practical strategies for fostering these mindsets through carefully designed assignments that reward deep thinking over quick answers.
+
+## Caveat
+
+::: {.callout-note}
+**Context:**
+I am speaking from the perspective of teaching advanced analytics and data science classes to advanced undergraduate students and graduate students.
+
+:::
+
+> Just as a child learns to walk by first mastering the wobble of standing, then the stumble of toddling, and eventually forgets the mechanics entirely to run fluidly—so too must we internalize the micro-skills of any craft until they vanish into unconscious competence. - Josh Waitzkin, The Art of Learning
+
+Some parts of the learning struggle cannot be glossed over with the use of AI.  Those skills are the ones whose intuitive understanding will be required for verifying AI's ideas and reasoning.  We must be able to hone learning to find AI's jagged edge of intelligence.  To build a verification skillset where core principles, e.g. the vectorization of a function like `ifelse` in R, can't be left to AI.  Its a fundamental intuitive building block of the language being leveraged and deserves repetition and practice without AI.
+
+## Cultivating the Right Mindset
+
+[PLACEHOLDER: This section will explore the essential traits we need to cultivate in our students beyond just productive struggle. In an AI-enhanced world, students need **ambition** to push beyond surface-level solutions, **curiosity** to question and explore the "why" behind every model, and a **verification mindset**—a constructive willingness to verify the truth rather than accept AI outputs at face value. These traits enable students to develop the critical judgment needed to assess where the jagged edge of AI intelligence lies, knowing when to trust the tool and when to challenge its reasoning. We'll examine practical strategies for fostering these mindsets through carefully designed assignments that reward deep thinking over quick answers.]
+
+## Appendix: Presentation Plots
+
+### A.1 Clean Coordinate System (Pre-Data Display)
+
+```{python}
+#| label: fig-clean-coords
+#| fig-cap: "Clean coordinate system for data presentation"
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Data
+transitions = ['Ignorance', 'Awareness', 'Learning', 'Mastery']
+pre_ai_effort = [1, 3, 9, 0.1]
+post_ai_effort = [1, 3, 1, 0.1]
+
+# Set dark theme
+plt.style.use('dark_background')
+
+# Set a modern, tech-forward font
+plt.rcParams['font.family'] = 'sans-serif'
+plt.rcParams['font.sans-serif'] = ['Segoe UI', 'Arial', 'DejaVu Sans', 'Liberation Sans', 'sans-serif']
+plt.rcParams['font.weight'] = 'bold'
+
+# Create figure with two subplots side by side
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8, 4.5))
+fig.patch.set_facecolor('black')
+
+# Set up bar positions
+x = np.arange(len(transitions))
+width = 0.6
+
+# Create bars for Pre-AI subplot (invisible)
+bars1 = ax1.bar(x, pre_ai_effort, width, 
+                color='aliceblue', edgecolor='grey', linewidth=1.5, alpha=0)
+
+# Add a "before" ghost bar to show what it used to be (invisible)
+ax2.bar(2, 9, width, alpha=0, color='red', edgecolor='red', 
+        linewidth=2, linestyle='--', label='Pre-AI Level')
+
+# Create bars for Post-AI subplot (invisible)
+bars2 = ax2.bar(x, post_ai_effort, width, 
+                color='cadetblue', edgecolor='grey', linewidth=1.5, alpha=0)
+
+# Add special highlighting for the dramatic reduction in the third bar (invisible)
+bars2[2].set_edgecolor('gold')   # Gold edge for emphasis
+bars2[2].set_linewidth(3)        # Thicker edge
+bars2[2].set_alpha(0)            # Make invisible
+
+# Customize Pre-AI subplot
+ax1.set_facecolor('black')
+ax1.set_ylabel('Transition Effort', fontsize=18, fontweight='bold', color='gold', style='italic')
+ax1.set_title('Pre-AI Student Effort', fontsize=20, fontweight='bold', pad=20, color='aliceblue', style='italic')
+ax1.set_xticks(x)
+ax1.set_xticklabels(transitions, fontsize=16, color='gold', weight='bold')
+ax1.set_ylim(0, max(max(pre_ai_effort), max(post_ai_effort)))
+ax1.tick_params(colors='gold')
+
+# Customize Post-AI subplot
+ax2.set_facecolor('black')
+ax2.set_ylabel('Transition Effort', fontsize=18, fontweight='bold', color='gold', style='italic')
+ax2.set_title('Post-AI Student Effort', fontsize=20, fontweight='bold', pad=20, color='cadetblue', style='italic')
+ax2.set_xticks(x)
+ax2.set_xticklabels(transitions, fontsize=16, color='gold', weight='bold')
+ax2.set_ylim(0, max(max(pre_ai_effort), max(post_ai_effort)))
+ax2.tick_params(colors='gold')
+
+# Styling for both subplots
+for ax in [ax1, ax2]:
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+    ax.spines['left'].set_linewidth(1.5)
+    ax.spines['left'].set_color('gold')
+    ax.spines['bottom'].set_linewidth(1.5)
+    ax.spines['bottom'].set_color('gold')
+    ax.grid(True, alpha=0.3, axis='y', color='gold')
+    ax.set_axisbelow(True)
+
+# Add dramatic visual annotations for the AI transformation (all invisible)
+# Create a dramatic arrow showing the reduction (invisible)
+ax2.annotate('', xy=(2, 1.2), xytext=(2, 8.8),
+            arrowprops=dict(arrowstyle='<->', color='red', lw=4, alpha=0))
+
+# Add percentage reduction callout (invisible)
+ax2.annotate('Big Post-AI\nEffort Reduction!', xy=(2, 4.5), xytext=(1.2, 6.5),
+            fontsize=16, fontweight='bold', color='red', ha='center', alpha=0,
+            bbox=dict(boxstyle='round,pad=0.3', facecolor='grey', alpha=0),
+            arrowprops=dict(arrowstyle='->', color='red', lw=2, alpha=0))
+
+# Add a subtle glow effect around the reduced bar (invisible)
+from matplotlib.patches import Rectangle
+glow = Rectangle((1.7, 0), 0.6, 1.2, linewidth=0, facecolor='lime', alpha=0)
+ax2.add_patch(glow)
+
+# Adjust layout and show
+plt.tight_layout()
+plt.show()
+```
+
+
+
