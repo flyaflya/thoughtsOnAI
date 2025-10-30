@@ -38,7 +38,7 @@ The loss of trial-by-"fire" is shown in @fig-pre-ai-post-ai.  In this diagram, w
 
 ```{python}
 #| label: fig-pre-ai-post-ai
-#| fig-cap: "Pre-AI vs Post-AI Student Effort"
+#| fig-cap: "Pre-AI vs Post-AI Student Effort in a nnon-introductory analytics or data science class."
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -135,34 +135,51 @@ plt.show()
 
 Eli Goldratt's *Five Whys*, the engine behind *The Goal*^[*The Goal* (1984) is Goldratt's influential business novel that introduced the Theory of Constraints and Five Whys technique through a compelling story about a manufacturing plant manager.], reveals root causes by refusing to stop at symptoms.
 
-So let’s ask: **Why does it matter that students no longer struggle to learn code?**
+**Undesirable Effect (UDE):**  
+*In post-AI analytics assignments, students submit working code and right answers without necessarily learning anything or demonstrating any critical thinking or problem solving.*
 
-**Why?** The old struggle was never about syntax—it was about **sense-making, critical thinking, and problem solving**.  
-When AI removes friction, students lose the uber-rewarding moment where confusion turns into comprehension.
+**Why?**  
+→ They accept AI outputs without challenge, it is the path of least resistance.
 
-**Why?** Without that moment, they stop questioning whether the output makes sense.  
-AI gives them code that *runs*, so they assume the reasoning *runs* too.
+**Why?**  
+→ The assignment evaluates **code execution** and correct answers to textbook problems, not **conclusion validity** under real-world conditions.
 
-**Why?** When reasoning is replaced by replication, analysis becomes **performance art**.  
-Charts impress, but conclusions wobble.
+**Why?**  
+→ Pre-AI, **syntax errors forced debugging** and code-driven answering of questions was sufficient to challenge students to think critically and solve problems. It is unclear how to do this now.
 
-**Why?** Poor reasoning leads to poor decisions—flawed insights, unverified claims, and **confident errors**.  
-The risk isn’t that students can’t code; it’s that they can’t **doubt correctly**.
+**Why?**  
+→ Conclusion validity under real-world conditions was too big an ask for the assignment.
 
-**Why?** Because we, as teachers, haven’t yet **rebuilt the struggle**.  
-If AI removes the old friction, we must create a new one: asking students to **verify, validate, and defend** their conclusions with the same discipline they once applied to debugging syntax.
+**Root Cause (5th Why):**  
+→ **Evaluation still measures “runs correctly,” not “reasons correctly.”**
 
-The fifth why is **ours**.  
-Teaching the fifth why means designing challenges where students must **reason through the model, not just run it**—where AI becomes a **partner in thought**, not a **replacement** for it.  
-That's the next frontier of learning: struggle not in writing code, but in **extracting value from good data-driven decisions**.
+> The old struggle was never about syntax—it was about **sense-making, critical thinking, and problem solving** to prepare for the real world.  When AI removes friction, students lose the uber-rewarding moment where confusion turns into comprehension and professors lose the gratification of making students think.
 
-## Cultivating the Right Mindset: Curiosity, Ambition, and Verification
+**→ Solution Direction:**  
+Rebuild the struggle, not in code, but in **judgment** and **critical thinking** under real-world conditions.
 
-In an AI-enhanced world, **awareness** becomes a game-changer for students to exhibit polymath behavior, because they can mimic learning and mastery with little additional effort.  So the greater the breadth of knowledge, the more like to be competent in combining that knowledge to solve problems.  So, to encourage students to have more awareness, the trait they need to cultivate is **curiosity**.  Next, **awareness** on its own is shallow, that awareness needs to be shepherded through to mimic the outputs of a **master**.  And in order to have the boldness to do this, they need **ambition** to push beyond surface-level solutions.  Lastly, students must bring a **verification mindset**—a constructive willingness to verify the truth rather than accept AI outputs at face value. This ensures the Charlie Munger ethos of :
+Shift grading from *output* to *insight*.  
+Require students to answer, explicitly and defensibly, real-world mimicing questions whose answers are valuable insights for actions under uncertainty.
 
-> It's remarkable how much long-term advantage people like us have gotten by trying to be consistently not stupid, instead of trying to be very intelligent. - Charlie Munger, The Tao of Charlie Munger (2017)
+AI writes the code.  The student must **own the output**.
 
-These traits enable students to develop the critical judgment needed to assess where the jagged edge of AI intelligence lies, knowing when to trust the tool and when to challenge its reasoning. We'll examine practical strategies for fostering these mindsets through carefully designed assignments that reward deep thinking over quick answers.
+And that requires a new mindset which we cultivate in the next section.
+
+## Cultivating the Right Mindset: Ambition, Curiosity, and Discernment
+
+In an AI-powered world, three traits define success: **ambition**, **curiosity**, and **discernment**.
+
+**Ambition** removes self-imposed limits. With syntax friction gone, students can produce master-level artifacts—reports, visualizations, models, apps—faster than ever before. The challenge is no longer capability but conviction: to imagine beyond last year’s limits and build boldly with new tools.
+
+**Curiosity** expands awareness. It pushes students to explore across disciplines, connect ideas others overlook, and approach each problem as an invitation to learn. The broader their curiosity, the more creatively they can combine knowledge—thinking like polymaths rather than specialists.
+
+**Discernment** grounds judgment. It teaches students to test AI outputs, question assumptions, and defend conclusions with evidence. Where ambition drives creation and curiosity drives exploration, discernment ensures integrity—guarding against fluent but flawed reasoning.
+
+> “It’s remarkable how much long-term advantage people like us have gotten by trying to be consistently not stupid, instead of trying to be very intelligent.”  
+> — *Charlie Munger, The Tao of Charlie Munger* (2017)
+
+Together, these traits form a disciplined mindset for the AI era: **ambition to build**, **curiosity to discover**, and **discernment to verify**. They equip students to find AI’s jagged edge; trusting where it excels, challenging where it falters, and thinking with it rather than through it.
+
 
 ## Caveat
 
@@ -176,9 +193,10 @@ I am speaking from the perspective of teaching advanced analytics and data scien
 
 Some parts of the learning struggle cannot be glossed over with the use of AI.  Those skills are the ones whose intuitive understanding will be required for verifying AI's ideas and reasoning.  We must be able to hone learning to find AI's jagged edge of intelligence.  To build a verification skillset where core principles, e.g. the vectorization of a function like `ifelse` in R, can't be left to AI.  Its a fundamental intuitive building block of the language being leveraged and deserves repetition and practice without AI.
 
-## Cultivating the Right Mindset
+## A New Assignment Example
 
-[PLACEHOLDER: This section will explore the essential traits we need to cultivate in our students beyond just productive struggle. In an AI-enhanced world, students need **ambition** to push beyond surface-level solutions, **curiosity** to question and explore the "why" behind every model, and a **verification mindset**—a constructive willingness to verify the truth rather than accept AI outputs at face value. These traits enable students to develop the critical judgment needed to assess where the jagged edge of AI intelligence lies, knowing when to trust the tool and when to challenge its reasoning. We'll examine practical strategies for fostering these mindsets through carefully designed assignments that reward deep thinking over quick answers.]
+Use simulation challenge here.
+
 
 ## Appendix: Presentation Plots
 
