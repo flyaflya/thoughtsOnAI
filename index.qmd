@@ -9,6 +9,8 @@ execute:
 
 What happens when students can code like masters before they've even learned the syntax? Using Cursor AI, GitHub, and Quarto, I've redesigned analytics assignments to shift the focus from how to code to why it matters. Drawing on the "Five Whys" method, students are pushed to reach the fifth why—the deeper reasoning behind every model—to challenge assumptions, clarify purpose, and make data-driven decisions that are insightful, responsible, and, above all, not stupid.
 
+The stakes are clear: in an AI-powered economy, students must learn to leverage intelligent systems rather than compete with them. Their value—and their employability—depends on becoming skilled collaborators with technology who multiply what AI can do, not mirror it.
+
 ## An Example
 
 To set the stage, here's an example of an assignment that was useful pre-AI:
@@ -163,6 +165,8 @@ Require students to answer, explicitly and defensibly, real-world mimicing quest
 
 AI writes the code.  The student must **own the output**.
 
+This shift isn't just pedagogical—it's economic. Students are paid when their work creates more value than it costs. In the age of AI, that value increasingly comes from how well they leverage intelligent systems rather than compete with them. The employable graduate is no longer just a skilled worker, but a skilled collaborator with technology—someone who multiplies what AI can do, not mirrors it.
+
 And that requires a new mindset which we cultivate in the next section.
 
 ## Cultivating the Right Mindset: Ambition, Curiosity, and Discernment
@@ -178,7 +182,9 @@ In an AI-powered world, three traits define success: **ambition**, **curiosity**
 > “It’s remarkable how much long-term advantage people like us have gotten by trying to be consistently not stupid, instead of trying to be very intelligent.”  
 > — *Charlie Munger, The Tao of Charlie Munger* (2017)
 
-Together, these traits form a disciplined mindset for the AI era: **ambition to build**, **curiosity to discover**, and **discernment to verify**. They equip students to find AI’s jagged edge; trusting where it excels, challenging where it falters, and thinking with it rather than through it.
+Together, these traits form a disciplined mindset for the AI era: **ambition to build**, **curiosity to discover**, and **discernment to verify**. They equip students to find AI's jagged edge; trusting where it excels, challenging where it falters, and thinking with it rather than through it.
+
+This mindset directly translates to employability. Students who master collaboration with AI—who multiply its capabilities through their judgment, creativity, and critical thinking—create value that exceeds their cost. They become the skilled collaborators the market demands, not just skilled workers who compete with machines.
 
 
 ## Caveat
